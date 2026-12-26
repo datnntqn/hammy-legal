@@ -116,31 +116,8 @@ h1 s{display:inline-block;text-decoration:none;animation:up .7s cubic-bezier(.3,
 .fly.petal{width:22px;height:30px;margin:-15px -11px;border-radius:60% 60% 50% 50%/75% 75% 35% 35%}
 .fly.zed{left:40%;top:44%;color:#fff;font:800 34px/1 Baloo2;-webkit-text-stroke:5px var(--pine);paint-order:stroke fill}
 
-/* Mèo đi theo bước cuộn. */
-#walker{position:fixed;inset:auto 0 0;height:74px;pointer-events:none;z-index:6}
-.trail .paw{position:absolute;bottom:4px;width:17px;fill:var(--c);transform:rotate(90deg) scale(0);transition:transform .35s cubic-bezier(.3,2.2,.5,1)}
-.trail .paw.hit{transform:rotate(90deg) scale(1)}
-.trail .paw:nth-child(even){bottom:16px}
-.cat{position:absolute;left:0;bottom:2px;width:86px;transform:translateX(var(--x,0))}
-.cat>svg,.cat>img{display:block;width:100%;transform:scaleX(var(--f,1))}
-.cat>img{display:none}
-.cat b{position:absolute;left:50%;bottom:calc(100% + 4px);translate:-50%;white-space:nowrap;background:#fff;border-radius:99px;padding:3px 13px;font:700 15px/1.5 Baloo2;box-shadow:0 4px 14px #52251126;font-variant-numeric:tabular-nums}
-.leg{transform-origin:50% 0;transform-box:fill-box}.tail{transform-origin:27px 48px;animation:wag 2.4s ease-in-out infinite}
-.eyes{transform-origin:102px 32px;animation:blink 4.2s infinite}
-.go .leg.a{animation:step .38s ease-in-out infinite alternate}.go .leg.b{animation:step .38s ease-in-out -.38s infinite alternate}
-.go svg{animation:bob .19s ease-in-out infinite alternate}
-@keyframes step{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
-@keyframes bob{to{translate:0 -2.500px}}
-@keyframes wag{50%{transform:rotate(-13deg)}}
-@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
-.cat em{display:none;position:absolute;left:44px;top:-4px;font:800 20px/1 Baloo2;color:var(--pine);animation:zed 3s infinite;opacity:0}
-.cat em:nth-of-type(2){animation-delay:1s}.cat em:nth-of-type(3){animation-delay:2s}
-@keyframes zed{0%{transform:translate(0,8px) scale(.6);opacity:0}25%{opacity:.9}100%{transform:translate(16px,-30px) scale(1.15);opacity:0}}
-.asleep svg{display:none!important}.asleep>img,.asleep em{display:block}.asleep{width:92px}
-.end{padding-bottom:78px}
 
 @media(max-width:760px){
-.trail .paw{width:13px}.cat{width:66px}.asleep{width:72px}.cat b{font-size:13px;padding:2px 10px}.cat.home-spot b{display:none}
 .walk:before,.photo:before,.note:before,.rooms:before,.end:before{background-size:27px 18px;background-image:radial-gradient(circle at 50% 100%,var(--edge) 13px,transparent 13.600px)}
 .day div{font-size:14px}.day canvas{border-width:3px;border-radius:9px}
 .rooms .strip{gap:12px;padding-bottom:44px}

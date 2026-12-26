@@ -69,7 +69,6 @@ function studio() {
     $('.chips').innerHTML = inks.map((c, i) => `<i style="--c:rgb(${c})" class="${phase === 'line' && i === n ? 'now' : todo?.includes(i) ? '' : 'ok'}"></i>`).join('')
     $('.day').innerHTML ||= inks.map(() => '<div><canvas width="360" height="480" aria-hidden="true"></canvas><span></span></div>').join('')
     document.querySelectorAll('.day span').forEach((s, i) => s.textContent = ((i + 1) * 600).toLocaleString(root.lang))
-    walk()
     sound.setAttribute('aria-label', ['Paper sounds', 'Âm thanh giấy'][l])
     card.setAttribute('aria-label', ['Turn the print over', 'Lật mặt sau bức tranh'][l])
     if (phase === 'peel') face()
@@ -343,36 +342,6 @@ function studio() {
   }
   stack.onclick = develop
   seen(stack, develop)
-
-  // Scrolling is walking: the cat crosses the window while the page goes by.
-  const trail = $('.trail'), cat = $('.cat'), paw = trail.innerHTML
-  let steps = -1, resting
-  function walk() {
-    const long = root.scrollHeight - innerHeight, p = long > 0 ? Math.min(1, Math.max(0, scrollY / long)) : 0
-    const wide = innerWidth - cat.offsetWidth - 16, gap = innerWidth < 760 ? 22 : 34, count = Math.floor(wide / gap)
-    if (trail.childElementCount !== count) {
-      trail.innerHTML = paw.repeat(count)
-      ;[...trail.children].forEach((e, i) => { e.style.left = 8 + i * gap + 'px'; e.style.setProperty('--c', colours[Math.floor(i / count * 5)]) })
-    }
-    const x = 8 + p * wide, now = p > .995 ? 3000 : Math.round(p * 300) * 10
-    cat.style.setProperty('--x', x + 'px')
-    ;[...trail.children].forEach((e, i) => e.classList.toggle('hit', 8 + i * gap < x - 4))
-    if (steps >= 0 && now !== steps) {
-      cat.style.setProperty('--f', now > steps ? 1 : -1)
-      cat.classList.add('go')
-      clearTimeout(resting)
-      resting = setTimeout(() => cat.classList.remove('go'), 160)
-    }
-    steps = now
-    cat.classList.toggle('asleep', now === 3000)
-    cat.classList.toggle('home-spot', now < 10)
-    // Kept inside the window at both ends.
-    const label = cat.querySelector('b'), half = label.offsetWidth / 2, mid = x + cat.offsetWidth / 2
-    label.textContent = now < 10 ? (vi() ? 'Cuộn để đi bộ cùng mình' : 'Scroll to walk with me') : now.toLocaleString(root.lang) + (vi() ? ' bước' : ' steps')
-    label.style.marginLeft = Math.max(0, 8 + half - mid) - Math.max(0, mid + half + 8 - innerWidth) + 'px'
-  }
-  addEventListener('scroll', () => requestAnimationFrame(walk), {passive: true})
-  addEventListener('resize', walk)
 
   card.onclick = $('.flip').onclick = () => {
     const flipped = card.getAttribute('aria-pressed') !== 'true'
