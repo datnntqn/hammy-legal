@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-52 -52 104 104">
+<defs><ellipse id="petal" cy="-27" rx="13.8" ry="23"/></defs>
+<use href="#petal" fill="#ef695c" transform="rotate(10)"/>
+<use href="#petal" fill="#fbb73d" transform="rotate(46)"/>
+<use href="#petal" fill="#51b499" transform="rotate(82)"/>
+<use href="#petal" fill="#3c92ce" transform="rotate(118)"/>
+<use href="#petal" fill="#b399de" transform="rotate(154)"/>
+<use href="#petal" fill="#ef695c" transform="rotate(190)"/>
+<use href="#petal" fill="#fbb73d" transform="rotate(226)"/>
+<use href="#petal" fill="#51b499" transform="rotate(262)"/>
+<use href="#petal" fill="#3c92ce" transform="rotate(298)"/>
+<use href="#petal" fill="#b399de" transform="rotate(334)"/>
+<g fill="#fffaf0" stroke="#4c4132" stroke-opacity=".1"><use href="#petal" transform="rotate(-8) scale(.88)"/><use href="#petal" transform="rotate(28) scale(.88)"/><use href="#petal" transform="rotate(64) scale(.88)"/><use href="#petal" transform="rotate(100) scale(.88)"/><use href="#petal" transform="rotate(136) scale(.88)"/><use href="#petal" transform="rotate(172) scale(.88)"/><use href="#petal" transform="rotate(208) scale(.88)"/><use href="#petal" transform="rotate(244) scale(.88)"/><use href="#petal" transform="rotate(280) scale(.88)"/><use href="#petal" transform="rotate(316) scale(.88)"/></g>
+<circle r="16" fill="#ea7d2b"/><circle cx="-1" cy="-1" r="15" fill="#ffce46"/></svg>

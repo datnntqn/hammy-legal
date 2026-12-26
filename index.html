@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Color in Every Step · Hammy</title>
+<meta name="description" content="Turn your walks and photos into daily prints. Try Hammy’s interactive print studio and visit a gallery of memories.">
+<link rel="icon" href="assets/daisy.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body class="home" data-title="Màu ở mỗi bước chân · Hammy">
+<header class="top wrap">
+  <a class="logo" href="./"><img width="46" height="46" src="assets/daisy.svg" alt="">Hammy</a>
+  <nav><a href="privacy.html"><span lang="en">Privacy</span><span lang="vi">Riêng tư</span></a><a href="support.html"><span lang="en">Support</span><span lang="vi">Hỗ trợ</span></a><a href="terms.html"><span lang="en">Terms</span><span lang="vi">Điều khoản</span></a></nav>
+  <div class="lang"><button lang="en" data-lang="en" aria-label="English">EN</button> / <button lang="vi" data-lang="vi" aria-label="Tiếng Việt">VI</button></div>
+  <button id="menu" aria-expanded="false" aria-label="Menu"><i></i><i></i></button>
+</header>
+<main>
+<section class="hero wrap">
+  <div class="intro">
+    <h1><span lang="en">Every step</span><span lang="vi">Mỗi bước chân</span><strong><span lang="en">Adds <em>color.</em></span><span lang="vi">Thêm <em>một màu.</em></span></strong></h1>
+    <p><span lang="en">Walk to unlock the inks. Line up the layers and peel back the paper to reveal today’s print.</span><span lang="vi">Đi bộ để mở từng màu mực. Xếp các lớp màu cho khớp rồi bóc giấy để xem bức tranh hôm nay.</span></p>
+  </div>
+  <div class="press" aria-hidden="true">
+    <div class="sheet blue"><img src="assets/artwork/nap.webp" alt=""></div>
+    <div class="sheet yellow"><img src="assets/artwork/nap.webp" alt=""></div>
+    <div class="sheet topcoat">
+      <img src="assets/artwork/nap.webp" alt="" fetchpriority="high">
+      <canvas width="1236" height="1648"></canvas><i class="fold"></i>
+    </div>
+    <span class="star">✦</span><span class="star">✦</span>
+  </div>
+  <div class="demo">
+    <div class="scale"><label for="steps"><span lang="en">Try a walk</span><span lang="vi">Đi bộ thử</span></label><output for="steps" id="total" aria-live="polite"></output></div>
+    <input type="range" min="0" max="3000" step="600" value="1800" id="steps">
+    <div class="actions"><button id="print" class="pill"><span lang="en">Try a print</span><span lang="vi">In thử một bức</span> <span>→</span></button>
+    <button id="sound" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg></button></div>
+  </div>
+</section>
+<section class="post"><div class="wrap pair">
+  <div class="note">
+    <h2><span lang="en">A walk to<br>remember.</span><span lang="vi">Một ngày<br>đáng nhớ.</span></h2>
+    <p><span lang="en">Start with a photo you love. Print it one walk at a time, then write down the little thing you want to remember.</span><span lang="vi">Chọn một tấm ảnh bạn thích. Để những bước chân làm bức ảnh lên màu, rồi ghi lại một điều nhỏ bạn muốn nhớ.</span></p>
+    <button class="flip"><span lang="en">Flip the postcard</span><span lang="vi">Lật bưu thiếp</span> <span>↻</span></button>
+  </div>
+  <button class="card" aria-pressed="false"><span class="paper">
+    <span class="front"><img loading="lazy" src="assets/artwork/balloon.webp" alt=""><span class="swatches"></span><i><span lang="en">19 Dec</span><span lang="vi">19 tháng 12</span></i></span>
+    <span class="back"><img src="assets/daisy.svg" width="58" alt=""><i><span lang="en">December 19</span><span lang="vi">Ngày 19 tháng 12</span></i><span lang="en">We took the long way home. By the time we reached the hill, the moon was up and you’d stopped asking how much farther.</span><span lang="vi">Mình đi đường vòng về nhà. Lên tới đỉnh đồi, trăng đã lên và con cũng thôi hỏi “còn xa không mẹ?”.</span></span>
+  </span></button>
+</div></section>
+<section class="gallery">
+  <h2><span lang="en">A month of walks.</span><span lang="vi">Một tháng đi bộ.</span><strong><span lang="en">One gallery.</span><span lang="vi">Một phòng tranh.</span></strong></h2>
+  <div class="wall"><div class="frames"><div><img loading="lazy" alt="" src="assets/artwork/wave.webp"></div><div><img loading="lazy" alt="" src="assets/artwork/fuji.webp"></div><div><img loading="lazy" alt="" src="assets/artwork/blossom.webp"></div></div></div>
+  <div class="browse"><button id="prev">←</button><span id="caption" aria-live="polite"></span><button id="next">→</button></div>
+  <p><span lang="en">Each print has a date. Visit your gallery in Hammy to walk through the month again.</span><span lang="vi">Mỗi bức tranh gắn với một ngày. Ghé phòng tranh trong Hammy để dạo lại những ngày đã qua.</span></p>
+  <div class="coming"><img src="assets/daisy.svg" alt="" width="36"><span lang="en">Coming soon to iPhone</span><span lang="vi">Sắp ra mắt trên iPhone</span></div>
+</section>
+</main>
+<footer class="wrap"><a href="./" class="logo"><img width="32" height="32" alt="" src="assets/daisy.svg">Hammy</a>
+<nav><a href="privacy.html"><span lang="en">Privacy</span><span lang="vi">Riêng tư</span></a><a href="support.html"><span lang="en">Support</span><span lang="vi">Hỗ trợ</span></a><a href="terms.html"><span lang="en">Terms</span><span lang="vi">Điều khoản</span></a></nav><a href="mailto:danny.ng.it@gmail.com">danny.ng.it@gmail.com</a></footer>
+</body></html>
