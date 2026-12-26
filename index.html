@@ -3,61 +3,75 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Color in Every Step · Hammy</title>
-<meta name="description" content="Turn your walks and photos into daily prints. Try Hammy’s interactive print studio and visit a gallery of memories.">
+<title>Hammy, a picture that colors in as you walk</title>
+<meta name="description" content="One picture a day. Your steps open its inks, you line them up and peel off the paper.">
+<meta property="og:title" content="Hammy, a picture that colors in as you walk">
+<meta property="og:description" content="One picture a day. Your steps open its inks, you line them up and peel off the paper.">
+<meta property="og:image" content="https://datnntqn.github.io/hammy-legal/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/daisy.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/site.js" defer></script>
 </head>
-<body class="home" data-title="Màu ở mỗi bước chân · Hammy">
+<body class="home" data-title="Hammy, tranh lên màu theo bước chân">
 <header class="top wrap">
-  <a class="logo" href="./"><img width="46" height="46" src="assets/daisy.svg" alt="">Hammy</a>
+  <a class="logo" href="./"><img width="40" height="40" src="assets/daisy.svg" alt="">Hammy</a>
   <nav><a href="privacy.html"><span lang="en">Privacy</span><span lang="vi">Riêng tư</span></a><a href="support.html"><span lang="en">Support</span><span lang="vi">Hỗ trợ</span></a><a href="terms.html"><span lang="en">Terms</span><span lang="vi">Điều khoản</span></a></nav>
-  <div class="lang"><button lang="en" data-lang="en" aria-label="English">EN</button> / <button lang="vi" data-lang="vi" aria-label="Tiếng Việt">VI</button></div>
-  <button id="menu" aria-expanded="false" aria-label="Menu"><i></i><i></i></button>
+  <div class="lang"><button lang="en" data-lang="en" aria-label="English">EN</button><button lang="vi" data-lang="vi" aria-label="Tiếng Việt">VI</button></div>
 </header>
 <main>
 <section class="hero wrap">
-  <div class="intro">
-    <h1><span lang="en">Every step</span><span lang="vi">Mỗi bước chân</span><strong><span lang="en">Adds <em>color.</em></span><span lang="vi">Thêm <em>một màu.</em></span></strong></h1>
-    <p><span lang="en">Walk to unlock the inks. Line up the layers and peel back the paper to reveal today’s print.</span><span lang="vi">Đi bộ để mở từng màu mực. Xếp các lớp màu cho khớp rồi bóc giấy để xem bức tranh hôm nay.</span></p>
-  </div>
-  <div class="press" aria-hidden="true">
-    <div class="sheet blue"><img src="assets/artwork/nap.webp" alt=""></div>
-    <div class="sheet yellow"><img src="assets/artwork/nap.webp" alt=""></div>
-    <div class="sheet topcoat">
-      <img src="assets/artwork/nap.webp" alt="" fetchpriority="high">
-      <canvas width="1236" height="1648"></canvas><i class="fold"></i>
+  <div>
+    <div class="intro">
+      <h1><span lang="en">Walk the color in</span><span lang="vi">Đi bộ cho tranh lên màu</span></h1>
+      <p><span lang="en">Hammy gives you one picture a day. Your steps open its inks. You line them up, then peel off the paper.</span><span lang="vi">Mỗi ngày Hammy có một bức tranh. Bước chân mở từng màu mực, bạn kéo màu vào khớp rồi bóc tờ giấy phủ bên trên.</span></p>
     </div>
-    <span class="star">✦</span><span class="star">✦</span>
+    <div class="demo">
+      <div class="chips" aria-hidden="true"></div>
+      <p id="say" aria-live="polite"></p>
+      <div class="actions"><button id="help" class="block"></button>
+      <button id="sound" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg></button></div>
+    </div>
   </div>
-  <div class="demo">
-    <div class="scale"><label for="steps"><span lang="en">Try a walk</span><span lang="vi">Đi bộ thử</span></label><output for="steps" id="total" aria-live="polite"></output></div>
-    <input type="range" min="0" max="3000" step="600" value="1800" id="steps">
-    <div class="actions"><button id="print" class="pill"><span lang="en">Try a print</span><span lang="vi">In thử một bức</span> <span>→</span></button>
-    <button id="sound" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg></button></div>
-  </div>
+  <div class="press"><img src="assets/artwork/nap.webp" alt=""><i class="nap"></i><canvas id="paper"></canvas><canvas id="sheet"></canvas></div>
 </section>
-<section class="post"><div class="wrap pair">
-  <div class="note">
-    <h2><span lang="en">A walk to<br>remember.</span><span lang="vi">Một ngày<br>đáng nhớ.</span></h2>
-    <p><span lang="en">Start with a photo you love. Print it one walk at a time, then write down the little thing you want to remember.</span><span lang="vi">Chọn một tấm ảnh bạn thích. Để những bước chân làm bức ảnh lên màu, rồi ghi lại một điều nhỏ bạn muốn nhớ.</span></p>
-    <button class="flip"><span lang="en">Flip the postcard</span><span lang="vi">Lật bưu thiếp</span> <span>↻</span></button>
-  </div>
-  <button class="card" aria-pressed="false"><span class="paper">
-    <span class="front"><img loading="lazy" src="assets/artwork/balloon.webp" alt=""><span class="swatches"></span><i><span lang="en">19 Dec</span><span lang="vi">19 tháng 12</span></i></span>
-    <span class="back"><img src="assets/daisy.svg" width="58" alt=""><i><span lang="en">December 19</span><span lang="vi">Ngày 19 tháng 12</span></i><span lang="en">We took the long way home. By the time we reached the hill, the moon was up and you’d stopped asking how much farther.</span><span lang="vi">Mình đi đường vòng về nhà. Lên tới đỉnh đồi, trăng đã lên và con cũng thôi hỏi “còn xa không mẹ?”.</span></span>
-  </span></button>
+<section class="walk"><div class="wrap">
+  <h2><span lang="en">One day, 3,000 steps</span><span lang="vi">Một ngày, 3.000 bước</span></h2>
+  <p><span lang="en">That is the usual goal, and you can change it. With five inks, every 600 steps opens the next one, from the lightest to the darkest.</span><span lang="vi">Đó là đích có sẵn, bạn đổi được. Tranh có năm màu thì cứ 600 bước mở một màu, từ nhạt đến đậm.</span></p>
+  <div class="day"></div>
 </div></section>
-<section class="gallery">
-  <h2><span lang="en">A month of walks.</span><span lang="vi">Một tháng đi bộ.</span><strong><span lang="en">One gallery.</span><span lang="vi">Một phòng tranh.</span></strong></h2>
-  <div class="wall"><div class="frames"><div><img loading="lazy" alt="" src="assets/artwork/wave.webp"></div><div><img loading="lazy" alt="" src="assets/artwork/fuji.webp"></div><div><img loading="lazy" alt="" src="assets/artwork/blossom.webp"></div></div></div>
-  <div class="browse"><button id="prev">←</button><span id="caption" aria-live="polite"></span><button id="next">→</button></div>
-  <p><span lang="en">Each print has a date. Visit your gallery in Hammy to walk through the month again.</span><span lang="vi">Mỗi bức tranh gắn với một ngày. Ghé phòng tranh trong Hammy để dạo lại những ngày đã qua.</span></p>
-  <div class="coming"><img src="assets/daisy.svg" alt="" width="36"><span lang="en">Coming soon to iPhone</span><span lang="vi">Sắp ra mắt trên iPhone</span></div>
+<section class="photo"><div class="wrap">
+  <div><h2><span lang="en">Your own photos work too</span><span lang="vi">Ảnh của bạn cũng in được</span></h2>
+  <p><span lang="en">Hammy splits a photo into three to eight inks, right on your iPhone. This one became six.</span><span lang="vi">Hammy tách ảnh thành ba đến tám màu mực, ngay trên iPhone. Tấm này tách được sáu màu.</span></p></div>
+  <div class="pair"><img loading="lazy" src="assets/artwork/cat-photo.webp" alt=""><button class="stack"><img loading="lazy" src="assets/artwork/cat-1.webp" alt=""><img loading="lazy" src="assets/artwork/cat-2.webp" alt=""><img loading="lazy" src="assets/artwork/cat-3.webp" alt=""><img loading="lazy" src="assets/artwork/cat-4.webp" alt=""><img loading="lazy" src="assets/artwork/cat-5.webp" alt=""><img loading="lazy" src="assets/artwork/cat-print.webp" alt=""></button><span class="inks" aria-hidden="true"><i style="--c:#f7d4a8"></i><i style="--c:#bfadac"></i><i style="--c:#97827c"></i><i style="--c:#69554c"></i><i style="--c:#41302b"></i><i style="--c:#231712"></i></span></div>
+</div></section>
+<section class="note"><div class="wrap">
+  <button class="card" aria-pressed="false"><span class="leaf">
+    <span class="front"><img loading="lazy" src="assets/artwork/balloon.webp" alt=""><span class="foot"><span class="inks" aria-hidden="true"><i style="--c:#ffd25a"></i><i style="--c:#ff8442"></i><i style="--c:#d23f68"></i><i style="--c:#4c63c9"></i><i style="--c:#1e1846"></i></span><span lang="en">Dec 19</span><span lang="vi">19 tháng 12</span></span></span>
+    <span class="back" aria-hidden="true"><b>19</b><small><span lang="en">Saturday</span><span lang="vi">Thứ Bảy</span></small><span lang="en">We took the long way home. By the time we reached the hill, the moon was up and you’d stopped asking how much farther.</span><span lang="vi">Mình đi đường vòng về nhà. Lên tới đỉnh đồi, trăng đã lên và con cũng thôi hỏi “còn xa không mẹ?”.</span></span>
+  </span></button>
+  <div><h2><span lang="en">Write it down before you forget</span><span lang="vi">Ghi lại kẻo quên</span></h2>
+  <p><span lang="en">Every print has a date and room for a line about that day.</span><span lang="vi">Mỗi bức tranh có ngày và chỗ để ghi một dòng về hôm đó.</span></p>
+  <button class="flip block"><span lang="en">Turn it over</span><span lang="vi">Lật mặt sau</span></button></div>
+</div></section>
+<section class="rooms"><div class="wrap">
+  <h2><span lang="en">Then hang the month on a wall</span><span lang="vi">Rồi treo cả tháng lên tường</span></h2>
+  <p><span lang="en">Finished prints go up in a 3D gallery you walk through, one room for each week. These are pictures of the real one.</span><span lang="vi">Tranh bóc xong được treo trong phòng tranh 3D để bạn đi dạo, mỗi tuần một phòng. Đây là ảnh chụp từ app.</span></p></div>
+  <div class="strip"><img loading="lazy" src="assets/artwork/room1.webp" alt=""><img loading="lazy" src="assets/artwork/room24.webp" alt=""><img loading="lazy" src="assets/artwork/room7.webp" alt=""></div>
 </section>
 </main>
-<footer class="wrap"><a href="./" class="logo"><img width="32" height="32" alt="" src="assets/daisy.svg">Hammy</a>
-<nav><a href="privacy.html"><span lang="en">Privacy</span><span lang="vi">Riêng tư</span></a><a href="support.html"><span lang="en">Support</span><span lang="vi">Hỗ trợ</span></a><a href="terms.html"><span lang="en">Terms</span><span lang="vi">Điều khoản</span></a></nav><a href="mailto:danny.ng.it@gmail.com">danny.ng.it@gmail.com</a></footer>
+<div class="end"><footer class="wrap"><span><span lang="en">Coming soon to iPhone, free</span><span lang="vi">Sắp có trên iPhone, miễn phí</span></span><a class="logo" href="./"><img width="40" height="40" src="assets/daisy.svg" alt="">Hammy</a>
+<nav><a href="privacy.html"><span lang="en">Privacy</span><span lang="vi">Riêng tư</span></a><a href="support.html"><span lang="en">Support</span><span lang="vi">Hỗ trợ</span></a><a href="terms.html"><span lang="en">Terms</span><span lang="vi">Điều khoản</span></a></nav><a href="mailto:danny.ng.it@gmail.com">danny.ng.it@gmail.com</a></footer></div>
+<div id="walker" aria-hidden="true"><div class="trail"><svg class="paw" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11c3.600 0 6.500 3.400 6.500 6.400 0 2.700-2.600 3.600-6.500 3.600s-6.500-.9-6.500-3.600C5.500 14.400 8.400 11 12 11z"/><ellipse cx="4.200" cy="10.500" rx="2.300" ry="3"/><ellipse cx="9" cy="5.800" rx="2.400" ry="3.200"/><ellipse cx="15" cy="5.800" rx="2.400" ry="3.200"/><ellipse cx="19.800" cy="10.500" rx="2.300" ry="3"/></svg></div><div class="cat"><b></b><svg aria-hidden="true" viewBox="0 0 128 90">
+<g fill="#d86c2a"><rect class="leg a" x="40" y="54" width="11" height="28" rx="5.5"/><rect class="leg b" x="78" y="54" width="11" height="28" rx="5.5"/></g>
+<g class="tail"><path d="M27 48C8 48 4 28 15 15" fill="none" stroke="#f0823a" stroke-width="10" stroke-linecap="round"/><path d="M12.500 21L15 15" stroke="#fffaf0" stroke-width="10" stroke-linecap="round"/></g>
+<g fill="#f0823a"><rect class="leg b" x="30" y="54" width="11" height="30" rx="5.5"/><rect class="leg a" x="68" y="54" width="11" height="30" rx="5.5"/></g>
+<rect x="22" y="32" width="70" height="37" rx="18.500" fill="#f0823a"/><path d="M40 69h34q6 0 8-5-24 5-50 0 2 5 8 5z" fill="#fffaf0"/>
+<g stroke="#c9434f" stroke-width="6" stroke-linecap="round"><path d="M38 34v10M51 34v13M64 34v10"/></g>
+<g class="head"><path d="M80 23l1-17 15 9zM103 14l14-9 2 18z" fill="#f0823a" stroke="#f0823a" stroke-width="5" stroke-linejoin="round"/><path d="M84 17l.6-7 6 4zM109 13l5.600-3 .8 7z" fill="#ffb9a6"/>
+<rect x="75" y="13" width="49" height="39" rx="19.500" fill="#f0823a"/><path d="M99.500 14v7M91 15v5M108 15v5" stroke="#c9434f" stroke-width="4" stroke-linecap="round"/>
+<ellipse cx="102" cy="42" rx="13" ry="9" fill="#fffaf0"/><ellipse cx="84" cy="40" rx="4.500" ry="3" fill="#ff9d8a"/><ellipse cx="119" cy="40" rx="3.500" ry="3" fill="#ff9d8a"/>
+<g class="eyes"><circle cx="91" cy="32" r="3.300" fill="#271c3d"/><circle cx="113" cy="32" r="3.300" fill="#271c3d"/><circle cx="92.200" cy="30.800" r="1.100" fill="#fff"/><circle cx="114.200" cy="30.800" r="1.100" fill="#fff"/></g>
+<path d="M99.500 37.500h5l-2.500 2.600z" fill="#c9434f" stroke="#c9434f" stroke-linejoin="round"/><path d="M97 42q2.500 3 5 0 2.500 3 5 0" fill="none" stroke="#271c3d" stroke-width="1.800" stroke-linecap="round"/></g></svg><img src="assets/sleep.svg" alt=""><em>z</em><em>z</em><em>z</em></div></div>
 </body></html>
